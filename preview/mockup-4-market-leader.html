@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wholesale Bullet Slice Co. — Market Leader Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* =====================================================
+     MOCKUP 4 — "Market Leader" (modeled on Cartridge Commander)
+     Reference: cartridgecommander.com
+     The market leader in this category — 11+ years, wholesale focus,
+     identical product mix. Uses Shopify Dawn-style architecture.
+     ===================================================== */
+  :root {
+    --bg: #ffffff;
+    --surface: #faf8f3;
+    --surface-2: #f0ece1;
+    --ink: #1a1a1a;
+    --ink-soft: #424242;
+    --muted: #6e6e6e;
+    --line: #e6e1d3;
+    --olive: #4a5c2c;
+    --olive-dark: #34401d;
+    --olive-bright: #6b8240;
+    --brass: #b8860b;
+    --brass-light: #f0e4c1;
+    --rust: #a83a1a;
+    --red: #c0392b;
+    --green-stock: #2d8642;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Open Sans', -apple-system, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.55;
+    -webkit-font-smoothing: antialiased; font-size: 15px;
+  }
+  .container { max-width: 1340px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top announcement bar — like Cartridge Commander's */
+  .announce {
+    background: var(--olive); color: #fff;
+    padding: 10px 16px; text-align: center; font-size: 13.5px; font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .announce a { color: var(--brass-light); text-decoration: underline; }
+
+  /* Utility bar */
+  .util {
+    background: var(--surface); border-bottom: 1px solid var(--line);
+    font-size: 12px; padding: 8px 0;
+  }
+  .util-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .util-msg { color: var(--ink-soft); display: flex; gap: 18px; }
+  .util-msg span { display: inline-flex; align-items: center; gap: 6px; }
+  .util a { color: var(--ink-soft); text-decoration: none; font-weight: 600; }
+  .util a:hover { color: var(--olive); }
+  .util-right { display: flex; gap: 18px; }
+
+  /* Header */
+  header.site-header {
+    background: var(--bg); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .header-row { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
+  .brand img { height: 64px; width: 64px; }
+  .brand-text { line-height: 1.05; }
+  .brand-text .n1 {
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px;
+    text-transform: uppercase; letter-spacing: 0.01em; color: var(--olive-dark);
+  }
+  .brand-text .n2 {
+    font-size: 11.5px; color: var(--muted); margin-top: 4px;
+    letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
+  }
+
+  .search { position: relative; width: 100%; max-width: 600px; justify-self: center; }
+  .search input {
+    width: 100%; padding: 13px 18px 13px 44px;
+    border: 1.5px solid var(--line); border-radius: 30px;
+    font-family: inherit; font-size: 14.5px; background: var(--surface);
+    transition: all .15s ease;
+  }
+  .search input:focus { outline: none; border-color: var(--olive); background: #fff; box-shadow: 0 0 0 3px rgba(74,92,44,0.12); }
+  .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+  .header-actions { display: flex; gap: 6px; align-items: center; }
+  .icon-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 14px; border-radius: 6px; text-decoration: none;
+    color: var(--ink); font-size: 13px; font-weight: 600;
+    transition: all .15s ease;
+  }
+  .icon-btn:hover { background: var(--surface); }
+  .cart-btn { background: var(--olive); color: #fff; padding: 11px 20px; border-radius: 24px; }
+  .cart-btn:hover { background: var(--olive-dark); }
+  .cart-count {
+    background: var(--brass); color: var(--ink); border-radius: 12px;
+    padding: 2px 8px; font-size: 11px; font-weight: 800; margin-left: 4px;
+  }
+
+  /* Mega menu nav */
+  .meganav { background: var(--bg); border-bottom: 1px solid var(--line); }
+  .meganav-row { display: flex; gap: 0; align-items: center; }
+  .meganav-row a {
+    text-decoration: none; color: var(--ink); font-weight: 700;
+    font-size: 14px; letter-spacing: 0.02em; padding: 14px 22px;
+    text-transform: uppercase; font-family: 'Oswald', sans-serif;
+    border-right: 1px solid var(--line);
+    transition: all .15s ease;
+  }
+  .meganav-row a:first-child { border-left: 1px solid var(--line); }
+  .meganav-row a:hover, .meganav-row a.active { background: var(--olive); color: #fff; }
+  .meganav-row a.sale { color: var(--red); }
+  .meganav-row a.sale:hover { background: var(--red); color: #fff; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 14px;
+    text-decoration: none; cursor: pointer; border: 2px solid transparent;
+    transition: all .15s ease; font-family: inherit; letter-spacing: 0.02em;
+  }
+  .btn-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
+  .btn-olive:hover { background: var(--olive-dark); border-color: var(--olive-dark); }
+  .btn-brass { background: var(--brass); color: #fff; border-color: var(--brass); }
+  .btn-brass:hover { background: #9a7009; border-color: #9a7009; }
+  .btn-outline { background: #fff; color: var(--ink); border-color: var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: #fff; }
+  .btn-sm { padding: 9px 18px; font-size: 13px; }
+
+  /* HERO — three statement style (like Cartridge Commander) */
+  .hero {
+    background: var(--surface);
+    padding: 64px 0 72px;
+    border-bottom: 1px solid var(--line);
+    position: relative; overflow: hidden;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 {
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: clamp(36px, 5vw, 58px); line-height: 1.1;
+    text-transform: uppercase; letter-spacing: 0.005em;
+    margin-bottom: 22px;
+  }
+  .hero h1 span { color: var(--olive); }
+  .hero h2.statement {
+    font-family: 'Oswald', sans-serif; font-weight: 500;
+    font-size: clamp(18px, 2vw, 22px); color: var(--ink-soft);
+    margin-bottom: 16px; line-height: 1.4; letter-spacing: 0.005em;
+  }
+  .hero p.lede { font-size: 16px; color: var(--ink-soft); margin-bottom: 28px; max-width: 540px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-image-stack {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 12px; aspect-ratio: 4/3;
+  }
+  .hero-img-main {
+    background: var(--surface-2); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--line); position: relative;
+  }
+  .hero-img-main img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-img-main .badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--rust); color: #fff;
+    padding: 6px 12px; border-radius: 4px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .hero-img-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
+  .hero-img-stack > div {
+    background: var(--surface-2); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .hero-img-stack img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Trust badges row */
+  .badges {
+    background: var(--bg); padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .badges-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: center; }
+  .badge-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 12px;
+  }
+  .badge-icon {
+    width: 42px; height: 42px; border-radius: 8px; background: var(--surface);
+    color: var(--olive); display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .badge-text strong { display: block; font-size: 14px; font-weight: 800; }
+  .badge-text span { font-size: 12.5px; color: var(--muted); }
+
+  /* Section base */
+  section.block { padding: 64px 0; }
+  .section-head { text-align: center; margin-bottom: 40px; }
+  .section-head h2 {
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: clamp(28px, 3.5vw, 38px); text-transform: uppercase;
+    letter-spacing: 0.02em; margin-bottom: 8px;
+  }
+  .section-head .sub { color: var(--muted); font-size: 15px; max-width: 600px; margin: 0 auto; }
+
+  /* Big collection cards (3 across, image-led) */
+  .coll-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .coll-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    overflow: hidden; text-decoration: none; color: var(--ink);
+    transition: all .2s ease;
+  }
+  .coll-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); border-color: var(--olive); }
+  .coll-card-img {
+    aspect-ratio: 4/3; background: var(--surface-2);
+    overflow: hidden; position: relative;
+  }
+  .coll-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .coll-card:hover .coll-card-img img { transform: scale(1.04); }
+  .coll-card-meta { padding: 22px 24px; }
+  .coll-card h3 {
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: 22px; text-transform: uppercase; letter-spacing: 0.01em;
+    margin-bottom: 8px; color: var(--olive-dark);
+  }
+  .coll-card p { font-size: 14px; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.5; }
+  .coll-card .arrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--brass); font-weight: 700; font-size: 13.5px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+
+  /* Products section */
+  .prod-section { background: var(--surface); padding: 64px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .prod-tabs { display: flex; justify-content: center; gap: 6px; margin-bottom: 28px; flex-wrap: wrap; }
+  .prod-tab {
+    padding: 10px 20px; font-family: 'Oswald', sans-serif; font-size: 13px;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ink-soft); border: 1.5px solid var(--line); background: var(--bg);
+    border-radius: 24px; text-decoration: none; transition: all .15s ease;
+  }
+  .prod-tab:hover { border-color: var(--olive); color: var(--olive); }
+  .prod-tab.active { background: var(--olive); color: #fff; border-color: var(--olive); }
+
+  .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .prod-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; text-decoration: none; color: var(--ink);
+    transition: all .15s ease; display: flex; flex-direction: column;
+  }
+  .prod-card:hover { border-color: var(--olive); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .prod-img { aspect-ratio: 1; background: var(--surface); position: relative; overflow: hidden; }
+  .prod-img img { width: 100%; height: 100%; object-fit: cover; }
+  .prod-img .ribbon {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--rust); color: #fff;
+    padding: 3px 9px; border-radius: 3px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .prod-img .ribbon.stock { background: var(--green-stock); }
+  .prod-img .ribbon.sale { background: var(--red); }
+  .prod-meta { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; }
+  .prod-vendor { font-size: 11.5px; color: var(--olive); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .prod-card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; line-height: 1.35; min-height: 38px; }
+  .prod-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+  .prod-rating .stars { color: var(--brass); font-size: 13px; letter-spacing: 0.05em; }
+  .prod-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; margin-top: auto; border-top: 1px solid var(--line); }
+  .prod-price .p { font-weight: 800; font-size: 16px; color: var(--ink); }
+  .prod-price .p small { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+  /* Customer reviews — like Cartridge Commander */
+  .reviews-block { padding: 80px 0; background: var(--bg); }
+  .rb-head { text-align: center; margin-bottom: 36px; }
+  .rb-head h2 {
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: 32px; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .rb-head .summary {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--ink-soft); font-size: 14px;
+  }
+  .rb-head .summary .stars { color: var(--brass); font-size: 16px; letter-spacing: 0.1em; }
+  .rb-head .summary strong { color: var(--ink); font-size: 16px; }
+  .rb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .review-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 24px;
+  }
+  .review-card .stars { color: var(--brass); margin-bottom: 10px; font-size: 14px; letter-spacing: 0.08em; }
+  .review-card .title { font-weight: 800; font-size: 15px; margin-bottom: 8px; }
+  .review-card .body { font-size: 14px; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.55; }
+  .review-card .who { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); }
+  .review-card .who strong { color: var(--ink); font-weight: 700; }
+
+  /* Wholesale callout */
+  .ws-callout {
+    background: var(--olive); color: #fff; padding: 56px 0;
+    background-image: linear-gradient(rgba(74,92,44,0.96), rgba(74,92,44,0.96)),
+      repeating-linear-gradient(45deg, transparent 0 18px, rgba(0,0,0,0.06) 18px 19px);
+  }
+  .ws-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; align-items: center; }
+  .ws-grid h2 {
+    font-family: 'Oswald', sans-serif; font-weight: 700;
+    font-size: clamp(28px, 3.4vw, 38px); text-transform: uppercase;
+    letter-spacing: 0.005em; margin-bottom: 10px;
+  }
+  .ws-grid p { color: rgba(255,255,255,0.85); font-size: 16px; max-width: 560px; }
+  .ws-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  .ws-actions .btn-brass { background: var(--brass); color: var(--ink); border-color: var(--brass); }
+  .ws-actions .btn-outline-light { background: transparent; color: #fff; border-color: #fff; }
+  .ws-actions .btn-outline-light:hover { background: #fff; color: var(--olive-dark); }
+
+  /* Newsletter */
+  .news { padding: 64px 0; background: var(--surface); }
+  .news-card { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; max-width: 1080px; margin: 0 auto; }
+  .news h2 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 28px; text-transform: uppercase; margin-bottom: 8px; }
+  .news p { color: var(--ink-soft); font-size: 14.5px; }
+  .news-form { display: flex; gap: 8px; }
+  .news-form input {
+    flex: 1; padding: 14px 18px; border: 1.5px solid var(--line);
+    background: #fff; font-family: inherit; font-size: 14.5px; border-radius: 30px;
+  }
+  .news-form input:focus { outline: none; border-color: var(--olive); }
+
+  /* Footer */
+  footer { background: var(--ink); color: rgba(255,255,255,0.7); padding: 56px 0 24px; }
+  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  footer h4 {
+    font-family: 'Oswald', sans-serif; color: var(--brass);
+    font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 16px; font-weight: 700;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 13.5px; }
+  footer a:hover { color: var(--brass); }
+  .foot-brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .foot-brand-row img { height: 52px; width: 52px; }
+  .foot-brand-row span { font-family: 'Oswald', sans-serif; font-weight: 700; color: #fff; font-size: 18px; text-transform: uppercase; }
+  .foot-pay {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px;
+  }
+  .foot-pay .pay {
+    background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px;
+    font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.8);
+    letter-spacing: 0.04em;
+  }
+  .foot-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 12px;
+  }
+  .foot-social { display: flex; gap: 10px; }
+  .foot-social a {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .foot-social a:hover { background: var(--brass); color: var(--ink); }
+
+  @media (max-width: 1024px) {
+    .coll-grid, .prod-grid, .rb-grid { grid-template-columns: repeat(2, 1fr); }
+    .badges-row { grid-template-columns: repeat(2, 1fr); }
+    .meganav-row { overflow-x: auto; }
+    .foot-grid { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .header-row { grid-template-columns: auto auto; gap: 12px; }
+    .search { grid-column: 1 / -1; }
+    .hero-grid, .ws-grid, .news-card { grid-template-columns: 1fr; }
+    .ws-actions { justify-content: flex-start; }
+    .prod-grid, .coll-grid, .rb-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce" data-shopify="announcement-bar">
+  ★ FREE U.S. SHIPPING ON BULLET SLICE ORDERS OVER $40 — <a href="#">Shop Now</a>
+</div>
+
+<div class="util">
+  <div class="container util-row">
+    <div class="util-msg">
+      <span>📞 (555) 123-4567</span>
+      <span>📧 hello@wholesalebulletslice.co</span>
+      <span>🇺🇸 Made in USA · Family-owned since 2014</span>
+    </div>
+    <div class="util-right">
+      <a href="#">Wholesale Login</a>
+      <a href="#">Track Order</a>
+      <a href="#">Help / FAQ</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" data-shopify="header">
+  <div class="container header-row">
+    <a href="#" class="brand">
+      <img src="../assets/logo.png" onerror="this.onerror=null;this.src='https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/logo%2072325.PNG'" alt="Wholesale Bullet Slice Co. logo" />
+      <div class="brand-text">
+        <div class="n1">Wholesale Bullet Slice Co.</div>
+        <div class="n2">Bullet Slice Wholesale · Est. 2014</div>
+      </div>
+    </a>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" placeholder="Search for slices, casings, calibers — try &quot;9mm 100&quot;, &quot;.45 ACP&quot;, &quot;12 gauge&quot;" />
+    </div>
+    <div class="header-actions">
+      <a href="#" class="icon-btn">Sign In</a>
+      <a href="#" class="cart-btn">Cart <span class="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="meganav" data-shopify="menu">
+  <div class="container">
+    <div class="meganav-row">
+      <a href="#" class="active">Home</a>
+      <a href="#">Bullet Slices ▾</a>
+      <a href="#">Empty Casings ▾</a>
+      <a href="#">Shotgun Shells ▾</a>
+      <a href="#">Headstamps</a>
+      <a href="#">Bulk Pallets</a>
+      <a href="#">Custom Cuts</a>
+      <a href="#">Wholesale</a>
+      <a href="#" class="sale">On Sale ▸</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" data-shopify="image-banner">
+  <div class="container hero-grid">
+    <div>
+      <h1>Bullet Slices, Casings <span>&amp; Wholesale Supplies.</span></h1>
+      <h2 class="statement">Real bullet slices, brass casings, and shotgun shells for jewelry makers, manufacturers, crafters, and steampunk artisans.</h2>
+      <h2 class="statement">Cut by hand from real fired brass with our proprietary method — perfect cuts, deburred, polished, ready to ship.</h2>
+      <p class="lede">Carrying on the trade since 2014. The same shop, the same precision, now under family ownership and ready for the next decade of orders.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-olive">Shop Bullet Slices →</a>
+        <a href="#wholesale" class="btn btn-outline">Wholesale Inquiries</a>
+      </div>
+    </div>
+    <div class="hero-image-stack">
+      <div class="hero-img-main">
+        <span class="badge">Best Seller</span>
+        <img src="https://cartridgecommander.com/cdn/shop/products/45ACPAUTObulletslicesbundle10pka.jpg" alt=".45 ACP brass thin-cut bullet slices" />
+      </div>
+      <div class="hero-img-stack">
+        <div><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1784347909_f5td.jpg" alt=".223 REM bullet slices" /></div>
+        <div><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1889165895_k0zr.jpg" alt=".38 SPL bullet slices" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="badges" data-shopify="multicolumn">
+  <div class="container badges-row">
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2h-4v-7H9v7H5a2 2 0 01-2-2z"/></svg>
+      </div>
+      <div class="badge-text">
+        <strong>Family-Owned</strong>
+        <span>USA family business since 2014</span>
+      </div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l4 4L22 4"/></svg>
+      </div>
+      <div class="badge-text">
+        <strong>Real Brass</strong>
+        <span>Genuine fired casings only</span>
+      </div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <div class="badge-text">
+        <strong>40+ Calibers</strong>
+        <span>Pistol, rifle &amp; shotgun</span>
+      </div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      </div>
+      <div class="badge-text">
+        <strong>Free Shipping $40+</strong>
+        <span>On bullet slice orders</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="block" data-shopify="collection-list">
+  <div class="container">
+    <div class="section-head">
+      <h2>Shop Collections</h2>
+      <div class="sub">Bulk wholesale supplies for crafting DIY bullet jewelry, brass art, and second-amendment décor.</div>
+    </div>
+    <div class="coll-grid">
+      <a href="#" class="coll-card">
+        <div class="coll-card-img">
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1784347909_f5td.jpg" alt="Bullet slices" />
+        </div>
+        <div class="coll-card-meta">
+          <h3>Bullet Slices</h3>
+          <p>Bulk, wholesale, thin-cut bullet slices for crafting DIY bullet jewelry and art. 12+ calibers in stock.</p>
+          <span class="arrow">Shop Slices →</span>
+        </div>
+      </a>
+      <a href="#" class="coll-card">
+        <div class="coll-card-img">
+          <img src="https://cartridgecommander.com/cdn/shop/products/12-Gauge-empty-shotgun-shells-mixed-1_B.jpg" alt="Empty shotgun shells" />
+        </div>
+        <div class="coll-card-meta">
+          <h3>Empty Shotgun Shells</h3>
+          <p>Empty shotshell hulls in mixed colors for artisans creating art and craft items. 12 &amp; 20 gauge.</p>
+          <span class="arrow">Shop Shells →</span>
+        </div>
+      </a>
+      <a href="#" class="coll-card">
+        <div class="coll-card-img">
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1736888952_no5y.jpg" alt="Bulk wholesale pallets" />
+        </div>
+        <div class="coll-card-meta">
+          <h3>Bulk &amp; Custom</h3>
+          <p>Mixed-caliber pallets and custom-cut runs for manufacturers. Net-30 terms available for verified accounts.</p>
+          <span class="arrow">Wholesale Inquiries →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="prod-section" id="shop" data-shopify="featured-collection">
+  <div class="container">
+    <div class="section-head">
+      <h2>Products / Supplies</h2>
+      <div class="sub">Real bullet slices, sorted by caliber, packed by count, ready to ship.</div>
+    </div>
+    <div class="prod-tabs">
+      <a href="#" class="prod-tab active">All</a>
+      <a href="#" class="prod-tab">9mm</a>
+      <a href="#" class="prod-tab">.45 ACP</a>
+      <a href="#" class="prod-tab">.38 SPL</a>
+      <a href="#" class="prod-tab">.223 / 5.56</a>
+      <a href="#" class="prod-tab">.50 BMG</a>
+      <a href="#" class="prod-tab">12 / 20 Gauge</a>
+      <a href="#" class="prod-tab">Sampler Packs</a>
+    </div>
+    <div class="prod-grid">
+      <a href="#" class="prod-card">
+        <div class="prod-img">
+          <span class="ribbon stock">In Stock</span>
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1784347909_f5td.jpg" alt=".223 REM bullet slices" />
+        </div>
+        <div class="prod-meta">
+          <div class="prod-vendor">Wholesale Bullet Slice Co.</div>
+          <h3>.223 REM / 5.56 NATO brass thincut bullet slices, 10-pack</h3>
+          <div class="prod-rating"><span class="stars">★★★★★</span> 5.0 (17)</div>
+          <div class="prod-price">
+            <span class="p">From $7.79 <small>USD</small></span>
+            <button class="btn btn-olive btn-sm" type="button">Add</button>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img">
+          <span class="ribbon stock">In Stock</span>
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1736888952_no5y.jpg" alt=".223 REM 25-pack" />
+        </div>
+        <div class="prod-meta">
+          <div class="prod-vendor">Wholesale Bullet Slice Co.</div>
+          <h3>.223 REM / 5.56 NATO brass thincut bullet slices, 25-pack</h3>
+          <div class="prod-rating"><span class="stars">★★★★★</span> 5.0 (4)</div>
+          <div class="prod-price">
+            <span class="p">From $18.99 <small>USD</small></span>
+            <button class="btn btn-olive btn-sm" type="button">Add</button>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img">
+          <span class="ribbon sale">SALE</span>
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1736887702_ap80.jpg" alt=".223 REM 40-pack" />
+        </div>
+        <div class="prod-meta">
+          <div class="prod-vendor">Wholesale Bullet Slice Co.</div>
+          <h3>.223 REM / 5.56 NATO brass thincut bullet slices, 40-pack</h3>
+          <div class="prod-rating"><span class="stars">★★★★★</span> 5.0 (4)</div>
+          <div class="prod-price">
+            <span class="p">From $29.99 <small>USD</small></span>
+            <button class="btn btn-olive btn-sm" type="button">Add</button>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img">
+          <span class="ribbon stock">In Stock</span>
+          <img src="https://cartridgecommander.com/cdn/shop/products/45ACPAUTObulletslicesbundle10pka.jpg" alt=".45 ACP 10-pack" />
+        </div>
+        <div class="prod-meta">
+          <div class="prod-vendor">Wholesale Bullet Slice Co.</div>
+          <h3>.45 ACP (Auto) brass thincut bullet slices, 10-pack</h3>
+          <div class="prod-rating"><span class="stars">★★★★★</span> 4.96 (54)</div>
+          <div class="prod-price">
+            <span class="p">From $7.79 <small>USD</small></span>
+            <button class="btn btn-olive btn-sm" type="button">Add</button>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img">
+          <span class="ribbon stock">In Stock</span>
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1889165895_k0zr.jpg" alt=".38 SPL 10-pack" />
+        </div>
+        <div class="prod-meta">
+          <div class="prod-vendor">Wholesale Bullet Slice Co.</div>
+          <h3>.38 SPL (Special) brass thincut bullet slices, 10-pack</h3>
+          <div class="prod-rating"><span class="stars">★★★★★</span> 5.0 (3)</div>
+          <div class="prod-price">
+            <span class="p">From $7.79 <small>USD</small></span>
+            <button class="btn btn-olive btn-sm" type="button">Add</button>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img">
+          <span class="ribbon stock">In Stock</span>
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1684017416_i807.jpg" alt=".38 SPL 25-pack" />
+        </div>
+        <div class="prod-meta">
+          <div class="prod-vendor">Wholesale Bullet Slice Co.</div>
+          <h3>.38 SPL (Special) brass thincut bullet slices, 25-pack</h3>
+          <div class="prod-rating"><span class="stars">★★★★★</span> 5.0 (3)</div>
+          <div class="prod-price">
+            <span class="p">From $18.99 <small>USD</small></span>
+            <button class="btn btn-olive btn-sm" type="button">Add</button>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img">
+          <span class="ribbon stock">In Stock</span>
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1680389424_emis.jpg" alt=".38 SPL 40-pack" />
+        </div>
+        <div class="prod-meta">
+          <div class="prod-vendor">Wholesale Bullet Slice Co.</div>
+          <h3>.38 SPL (Special) brass thincut bullet slices, 40-pack</h3>
+          <div class="prod-rating"><span class="stars">★★★★★</span> 5.0 (5)</div>
+          <div class="prod-price">
+            <span class="p">From $29.99 <small>USD</small></span>
+            <button class="btn btn-olive btn-sm" type="button">Add</button>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="prod-card">
+        <div class="prod-img">
+          <span class="ribbon stock">In Stock</span>
+          <img src="https://cartridgecommander.com/cdn/shop/products/12-Gauge-empty-shotgun-shells-mixed-1_B.jpg" alt="12 Gauge empty shotgun shells" />
+        </div>
+        <div class="prod-meta">
+          <div class="prod-vendor">Wholesale Bullet Slice Co.</div>
+          <h3>12 Gauge empty shotgun shells, mixed colors, 25-pack</h3>
+          <div class="prod-rating"><span class="stars">★★★★★</span> 5.0 (12)</div>
+          <div class="prod-price">
+            <span class="p">From $14.99 <small>USD</small></span>
+            <button class="btn btn-olive btn-sm" type="button">Add</button>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center; margin-top: 32px;">
+      <a href="#" class="btn btn-outline">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-block" data-shopify="testimonials">
+  <div class="container">
+    <div class="rb-head">
+      <h2>Let Customers Speak For Us</h2>
+      <div class="summary">
+        <span class="stars">★★★★★</span> <strong>4.96 / 5</strong> from <strong>72 reviews</strong>
+      </div>
+    </div>
+    <div class="rb-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="title">Great Customer Service</div>
+        <p class="body">Everyone was extremely friendly and helpful when putting together my custom order. The shells arrived in a timely fashion and were just what I had requested. Will be back again.</p>
+        <div class="who"><strong>Jake P.</strong><span>04/28/2026</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="title">Exactly What I Needed</div>
+        <p class="body">Every order is perfect, just what I need for my crafts. Perfect every time. The bulk pricing is fair and the cuts are flat enough to set straight from the bag.</p>
+        <div class="who"><strong>Tim M.</strong><span>11/19/2025</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="title">These Are The Best!</div>
+        <p class="body">This is the only supplier I use for my bullet and shotgun slices. They are always good quality, with no rough edges. Super helpful and great customer service!</p>
+        <div class="who"><strong>Linsey S.</strong><span>09/24/2025</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="title">Unbelievable Service</div>
+        <p class="body">Requested a product they didn't normally carry. They went out of their way to source casings and make them for me. All in a very timely manner. Thank you!</p>
+        <div class="who"><strong>Donna</strong><span>11/03/2025</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="title">Great Product, Fair Price</div>
+        <p class="body">These slices are exactly what I was looking for. I use them for making military key chains and they're consistent every time. My standing supplier now.</p>
+        <div class="who"><strong>Luke M.</strong><span>07/12/2025</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="title">Perfect Every Time</div>
+        <p class="body">I'm glad to be a regular here. Top notch service and products consistently. The new family ownership hasn't changed the quality one bit.</p>
+        <div class="who"><strong>Jan L.</strong><span>07/19/2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ws-callout" id="wholesale" data-shopify="rich-text">
+  <div class="container ws-grid">
+    <div>
+      <h2>Wholesale Pricing. No Minimums.</h2>
+      <p>Apply for a wholesale account to unlock tiered volume discounts up to 25%, net-30 terms, and a direct line to the shop floor for custom-cut requests. Military &amp; first responder discounts available via GovX ID.</p>
+    </div>
+    <div class="ws-actions">
+      <a href="#" class="btn btn-brass">Apply for Wholesale</a>
+      <a href="#" class="btn btn-outline-light">Download Catalog</a>
+    </div>
+  </div>
+</section>
+
+<section class="news" data-shopify="newsletter">
+  <div class="container news-card">
+    <div>
+      <h2>Subscribe to Our Updates</h2>
+      <p>Drop your email for occasional notifications of general sales, insider news, product launches &amp; more. Sign up to earn loyalty (bullet) points for individual discounts.</p>
+    </div>
+    <form class="news-form" onsubmit="event.preventDefault(); alert('Subscribed (demo)');">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit" class="btn btn-olive">Sign Up</button>
+    </form>
+  </div>
+</section>
+
+<footer data-shopify="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand-row">
+          <img src="../assets/logo.png" onerror="this.onerror=null;this.src='https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/logo%2072325.PNG'" alt="" />
+          <span>Wholesale Bullet Slice Co.</span>
+        </div>
+        <p style="font-size: 13.5px; max-width: 320px; line-height: 1.55;">The wholesale source for real bullet slices, brass casings, and shotgun shells. Family-owned, USA-cut, and trusted by jewelry makers since 2014.</p>
+        <div class="foot-pay">
+          <span class="pay">VISA</span>
+          <span class="pay">MASTERCARD</span>
+          <span class="pay">AMEX</span>
+          <span class="pay">DISCOVER</span>
+          <span class="pay">PAYPAL</span>
+          <span class="pay">APPLE PAY</span>
+          <span class="pay">GOOGLE PAY</span>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Bullet Slices</a></li>
+          <li><a href="#">Empty Casings</a></li>
+          <li><a href="#">Shotgun Shells</a></li>
+          <li><a href="#">Headstamps</a></li>
+          <li><a href="#">Sampler Packs</a></li>
+          <li><a href="#">On Sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Wholesale</h4>
+        <ul>
+          <li><a href="#">Apply</a></li>
+          <li><a href="#">Volume Tiers</a></li>
+          <li><a href="#">Net-30 Terms</a></li>
+          <li><a href="#">Custom Cuts</a></li>
+          <li><a href="#">GovX Discount</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Method</a></li>
+          <li><a href="#">Educational</a></li>
+          <li><a href="#">Blog &amp; Vlogs</a></li>
+        </ul>
+        <div class="foot-social" style="margin-top: 14px;">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="YouTube">yt</a>
+          <a href="#" aria-label="Pinterest">p</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Wholesale Bullet Slice Co. · All rights reserved.</span>
+      <span>Cut, sorted, and shipped from the USA · Powered by Shopify</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

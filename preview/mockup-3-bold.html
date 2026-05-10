@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wholesale Bullet Slice Co. — Bold Industrial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  /* =====================================================
+     MOCKUP 3 — "Bold Industrial"
+     Vibe: Modernized rugged. Statement typography, dark hero,
+     high contrast, machine-shop confidence.
+     Shopify mapping: data-shopify="..." attributes.
+     ===================================================== */
+  :root {
+    --black: #0d0e0f;
+    --ink: #1a1b1d;
+    --ink-2: #2a2c2f;
+    --concrete: #efece4;
+    --concrete-2: #e0dccf;
+    --line-light: #c9c4b3;
+    --line-dark: #2c2e31;
+    --brass: #c69947;
+    --brass-bright: #e9b964;
+    --copper: #b75d2e;
+    --rust: #a83a1a;
+    --paper: #faf7ef;
+    --muted: #6b6b6b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Archivo', -apple-system, sans-serif;
+    color: var(--ink); background: var(--paper); line-height: 1.5;
+    -webkit-font-smoothing: antialiased; font-size: 15px;
+  }
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+  .container-wide { max-width: 1560px; margin: 0 auto; padding: 0 28px; }
+
+  /* Anton-styled headlines */
+  .display {
+    font-family: 'Anton', 'Archivo', sans-serif;
+    font-weight: 400; letter-spacing: -0.005em;
+    line-height: 0.95; text-transform: uppercase;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Top bar */
+  .topbar {
+    background: var(--black); color: var(--brass);
+    padding: 6px 0; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+    text-align: center;
+  }
+  .topbar span { color: var(--paper); }
+
+  /* Header */
+  header.site-header {
+    background: var(--black); color: var(--paper);
+    border-bottom: 1px solid var(--line-dark);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--paper); }
+  .brand img { height: 56px; width: 56px; }
+  .brand-text { line-height: 1; }
+  .brand-text .n1 {
+    font-family: 'Anton', sans-serif; letter-spacing: 0.02em;
+    font-size: 18px; text-transform: uppercase;
+  }
+  .brand-text .n2 {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--brass); margin-top: 4px; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  nav.main-nav { display: flex; gap: 8px; align-items: center; }
+  nav.main-nav a {
+    color: var(--paper); text-decoration: none; font-weight: 600;
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 8px 14px; border-radius: 0;
+    transition: color .15s ease;
+  }
+  nav.main-nav a:hover { color: var(--brass); }
+  .header-cta { display: flex; gap: 8px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 24px; font-weight: 700; font-size: 12px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    text-decoration: none; cursor: pointer; border: 2px solid transparent;
+    transition: all .18s ease; font-family: 'Archivo', sans-serif;
+    border-radius: 0;
+  }
+  .btn-primary { background: var(--brass); color: var(--black); border-color: var(--brass); }
+  .btn-primary:hover { background: var(--brass-bright); border-color: var(--brass-bright); }
+  .btn-outline-light { background: transparent; color: var(--paper); border-color: var(--paper); }
+  .btn-outline-light:hover { background: var(--paper); color: var(--black); }
+  .btn-outline-dark { background: transparent; color: var(--black); border-color: var(--black); }
+  .btn-outline-dark:hover { background: var(--black); color: var(--paper); }
+  .btn-rust { background: var(--rust); color: var(--paper); border-color: var(--rust); }
+  .btn-rust:hover { background: var(--copper); border-color: var(--copper); }
+  .btn-sm { padding: 9px 16px; font-size: 11px; }
+
+  /* HERO — full-bleed dark statement */
+  .hero {
+    background: var(--black); color: var(--paper);
+    padding: 100px 0 80px; position: relative;
+    overflow: hidden;
+    background-image:
+      radial-gradient(circle at 90% 20%, rgba(198,153,71,0.08), transparent 40%),
+      radial-gradient(circle at 10% 80%, rgba(183,93,46,0.08), transparent 40%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.05; pointer-events: none;
+    background-image:
+      radial-gradient(circle, var(--brass) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+  .hero-grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 12px;
+    color: var(--brass); font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 28px; font-weight: 700;
+  }
+  .hero-tag::before, .hero-tag::after {
+    content: ""; flex: 0 0 28px; height: 1px; background: var(--brass);
+  }
+  .hero-tag::after { display: none; }
+  .hero h1.display {
+    font-size: clamp(56px, 9vw, 132px);
+    color: var(--paper); margin-bottom: 32px;
+  }
+  .hero h1.display .accent { color: var(--brass); }
+  .hero h1.display .stroke {
+    -webkit-text-stroke: 2px var(--brass); color: transparent;
+  }
+  .hero p.lede {
+    font-size: 19px; color: rgba(250,247,239,0.78); max-width: 560px;
+    margin-bottom: 40px; line-height: 1.55;
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-side {
+    position: relative;
+  }
+  .hero-side-img {
+    aspect-ratio: 3/4; background: var(--ink-2);
+    overflow: hidden; border: 1px solid var(--line-dark);
+    position: relative;
+  }
+  .hero-side-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.9) contrast(1.1);
+  }
+  .hero-side-img::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(13,14,15,0.6));
+    z-index: 1;
+  }
+  .hero-side-meta {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 24px;
+  }
+  .hero-side-meta .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--brass); letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 6px; font-weight: 700;
+  }
+  .hero-side-meta .name {
+    font-family: 'Anton', sans-serif; font-size: 28px; line-height: 1;
+    color: var(--paper); text-transform: uppercase;
+  }
+  .hero-corner-tag {
+    position: absolute; top: -14px; right: -14px;
+    background: var(--brass); color: var(--black);
+    padding: 8px 16px; font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transform: rotate(4deg);
+  }
+
+  /* Spec strip — caliber list ticker */
+  .spec-strip {
+    background: var(--brass); color: var(--black); padding: 18px 0;
+    border-top: 4px solid var(--copper); border-bottom: 4px solid var(--copper);
+  }
+  .spec-row {
+    display: flex; gap: 0; justify-content: center; align-items: center;
+    font-family: 'Anton', sans-serif; font-size: clamp(18px, 2vw, 26px);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    flex-wrap: wrap;
+  }
+  .spec-row span { padding: 0 18px; border-right: 2px solid var(--black); white-space: nowrap; }
+  .spec-row span:last-child { border-right: none; }
+  .spec-row .star { padding: 0 12px; color: var(--rust); }
+
+  /* Section base */
+  section.block { padding: 110px 0; background: var(--paper); }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 56px; flex-wrap: wrap; }
+  .section-head h2.display { font-size: clamp(44px, 6vw, 88px); color: var(--black); }
+  .section-head h2.display em { color: var(--copper); font-style: normal; }
+  .section-head .sub { color: var(--muted); font-size: 16px; max-width: 380px; line-height: 1.55; }
+  .eyebrow-mono {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--copper); text-transform: uppercase; letter-spacing: 0.18em;
+    font-weight: 700; margin-bottom: 14px;
+  }
+
+  /* Catalog tiles — large, card-based, image-led */
+  .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .cat-tile {
+    background: var(--black); color: var(--paper); aspect-ratio: 4/5;
+    text-decoration: none; padding: 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden; transition: all .25s ease;
+    border: 1px solid var(--line-dark);
+  }
+  .cat-tile:hover { transform: translateY(-4px); border-color: var(--brass); }
+  .cat-tile .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--brass); letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .cat-tile .icon {
+    align-self: center; width: 130px; height: 130px;
+    margin: 24px 0;
+  }
+  .cat-tile .photo {
+    align-self: center; width: 100%; aspect-ratio: 1; margin: 16px 0;
+    overflow: hidden; border: 2px solid var(--brass); background: var(--ink-2);
+    transition: all .25s ease;
+  }
+  .cat-tile .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .cat-tile:hover .photo img { transform: scale(1.06); }
+  .cat-tile h3.display {
+    font-size: 36px; color: var(--paper); margin-bottom: 8px;
+  }
+  .cat-tile .pricing {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: rgba(250,247,239,0.7);
+  }
+  .cat-tile .arrow {
+    position: absolute; right: 24px; bottom: 24px;
+    width: 38px; height: 38px; border: 2px solid var(--brass);
+    color: var(--brass); display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: all .2s ease;
+  }
+  .cat-tile:hover .arrow { background: var(--brass); color: var(--black); }
+
+  /* Process — numbered horizontal */
+  .process { background: var(--concrete); padding: 110px 0; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
+  .proc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .proc-card {
+    background: var(--paper); padding: 36px;
+    border-top: 4px solid var(--copper); position: relative;
+  }
+  .proc-card .step {
+    font-family: 'Anton', sans-serif; font-size: 80px; line-height: 0.85;
+    color: var(--copper); margin-bottom: 18px;
+  }
+  .proc-card h3 {
+    font-family: 'Anton', sans-serif; font-size: 28px;
+    text-transform: uppercase; letter-spacing: 0.01em;
+    color: var(--black); margin-bottom: 10px;
+  }
+  .proc-card p { color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+
+  /* Method feature — image with text full bleed */
+  .feature {
+    background: var(--black); color: var(--paper);
+    padding: 0; overflow: hidden;
+  }
+  .feature-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .feature-image {
+    background: var(--ink-2); min-height: 600px;
+    background-size: cover; background-position: center;
+    position: relative;
+  }
+  .feature-image img { width: 100%; height: 100%; object-fit: cover; min-height: 600px; }
+  .feature-text {
+    padding: 110px 80px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .feature-text .eyebrow-mono { color: var(--brass); }
+  .feature-text h2.display {
+    font-size: clamp(40px, 5vw, 72px); color: var(--paper); margin-bottom: 24px;
+  }
+  .feature-text h2.display .accent { color: var(--brass); }
+  .feature-text p {
+    color: rgba(250,247,239,0.78); font-size: 16.5px; margin-bottom: 16px; line-height: 1.65;
+  }
+  .feature-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line-dark);
+  }
+  .fs .num { font-family: 'Anton', sans-serif; font-size: 44px; line-height: 1; color: var(--brass); }
+  .fs .lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(250,247,239,0.6); margin-top: 6px; }
+
+  /* Wholesale CTA */
+  .cta-section {
+    padding: 110px 0; background: var(--rust); color: var(--paper);
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0 24px, rgba(0,0,0,0.06) 24px 25px);
+    text-align: center;
+    border-top: 6px solid var(--copper);
+  }
+  .cta-section .eyebrow-mono { color: var(--paper); justify-content: center; display: inline-block; }
+  .cta-section h2.display {
+    font-size: clamp(48px, 7vw, 100px); color: var(--paper);
+    margin-bottom: 24px;
+  }
+  .cta-section h2.display .stroke {
+    -webkit-text-stroke: 2px var(--paper); color: transparent;
+  }
+  .cta-section p {
+    font-size: 19px; color: rgba(250,247,239,0.85); max-width: 640px;
+    margin: 0 auto 36px;
+  }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* Reviews — minimal */
+  .reviews { padding: 110px 0; background: var(--paper); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .review {
+    background: transparent; border-left: 4px solid var(--brass);
+    padding: 8px 0 8px 28px;
+  }
+  .review .stars { color: var(--copper); font-size: 14px; letter-spacing: 0.1em; margin-bottom: 14px; }
+  .review .quote {
+    font-family: 'Anton', sans-serif; font-size: 22px; line-height: 1.25;
+    text-transform: uppercase; color: var(--black); margin-bottom: 18px;
+    letter-spacing: -0.005em;
+  }
+  .review .who { font-size: 13px; }
+  .review .who strong { display: block; }
+  .review .who span { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.05em; }
+
+  /* Newsletter */
+  .news { padding: 80px 0; background: var(--concrete); border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
+  .news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .news h2.display { font-size: clamp(36px, 4vw, 56px); color: var(--black); margin-bottom: 12px; }
+  .news p { color: var(--ink-2); font-size: 15.5px; }
+  .news-form { display: flex; gap: 0; }
+  .news-form input {
+    flex: 1; padding: 18px 20px; border: 2px solid var(--black);
+    background: var(--paper); font-family: inherit; font-size: 15px; border-right: none;
+  }
+  .news-form button { border-radius: 0; }
+
+  /* Footer */
+  footer { background: var(--black); color: rgba(250,247,239,0.65); padding: 72px 0 28px; }
+  .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 56px; }
+  footer h4 { font-family: 'Anton', sans-serif; color: var(--brass); font-size: 16px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 18px; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer a { color: rgba(250,247,239,0.7); text-decoration: none; font-size: 14px; }
+  footer a:hover { color: var(--paper); }
+  .foot-brand-block { }
+  .foot-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .foot-brand-row img { height: 56px; width: 56px; }
+  .foot-brand-row .display { font-size: 22px; color: var(--paper); text-transform: uppercase; }
+  .foot-brand-block p { font-size: 14px; max-width: 320px; line-height: 1.6; }
+  .foot-bottom {
+    border-top: 1px solid var(--line-dark); padding-top: 24px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-grid, .feature-grid, .news-grid { grid-template-columns: 1fr; }
+    .feature-text { padding: 64px 32px; }
+    .feature-image { min-height: 380px; }
+    .cat-grid, .proc-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    nav.main-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar" data-shopify="announcement-bar">
+  ★ <span>WHOLESALE PRICING — NO MINIMUM</span> ★ <span>FREE SHIPPING $250+</span> ★ <span>SHIPS IN 3–4 DAYS</span> ★
+</div>
+
+<header class="site-header" data-shopify="header">
+  <div class="container nav">
+    <a href="#" class="brand">
+      <img src="../assets/logo.png" onerror="this.onerror=null;this.src='https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/logo%2072325.PNG'" alt="Wholesale Bullet Slice Co. logo" />
+      <div class="brand-text">
+        <div class="n1">Wholesale Bullet Slice Co.</div>
+        <div class="n2">EST. 2014 / MADE IN USA</div>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="#shop">Shop</a>
+      <a href="#process">Process</a>
+      <a href="#wholesale">Wholesale</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-outline-light btn-sm" href="#account">Sign In</a>
+      <a class="btn btn-primary btn-sm" href="#cart">Cart · 0</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" data-shopify="image-banner">
+  <div class="hero-pattern"></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-tag">→ The Trade Source · Est. 2014</div>
+      <h1 class="display">
+        Bullet Slices.<br/>
+        <span class="accent">Cut To Order.</span><br/>
+        <span class="stroke">Wholesale</span> To The Trade.
+      </h1>
+      <p class="lede">Real spent brass, precision-cut by the same machine shop trusted by jewelry makers and manufacturers since 2014. Now under family ownership — same tolerances, same proprietary cut, ready for the next decade.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-primary">Shop the Catalog →</a>
+        <a href="#wholesale" class="btn btn-outline-light">Open Wholesale Account</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-side-img">
+        <img src="https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/blob-f50e855.png" alt="Bullet slice samples" />
+        <div class="hero-side-meta">
+          <div class="label">Featured · Best Seller</div>
+          <div class="name">9mm Bulk Pack</div>
+        </div>
+      </div>
+      <div class="hero-corner-tag">11+ years cutting</div>
+    </div>
+  </div>
+</section>
+
+<div class="spec-strip" data-shopify="multicolumn">
+  <div class="spec-row">
+    <span>9mm</span>
+    <span>.380</span>
+    <span>.40 S&amp;W</span>
+    <span>.45 ACP</span>
+    <span class="star">★</span>
+    <span>.223</span>
+    <span>.308</span>
+    <span>.30-06</span>
+    <span>12 GA</span>
+    <span class="star">★</span>
+    <span>.50 BMG</span>
+    <span>+ More</span>
+  </div>
+</div>
+
+<section class="block" id="shop" data-shopify="collection-list">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow-mono">→ The Catalog · 40+ SKUs in stock</div>
+        <h2 class="display">Pick Your <em>Caliber.</em></h2>
+      </div>
+      <div class="sub">From 9mm pistol slices to .50 BMG. All cut from real fired brass, sorted by headstamp, ready to set or resell. Order in any quantity.</div>
+    </div>
+    <div class="cat-grid">
+      <a href="#" class="cat-tile">
+        <div class="num">01 · Pistol</div>
+        <div class="photo"><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1889165895_k0zr.jpg" alt="9mm bullet slices" /></div>
+        <div>
+          <h3 class="display">9mm</h3>
+          <div class="pricing">FROM $0.42 / SLICE</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="num">02 · Pistol</div>
+        <div class="photo"><img src="https://cartridgecommander.com/cdn/shop/products/45ACPAUTObulletslicesbundle10pka.jpg" alt=".45 ACP bullet slices" /></div>
+        <div>
+          <h3 class="display">.45 ACP</h3>
+          <div class="pricing">FROM $0.55 / SLICE</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="num">03 · Rifle</div>
+        <div class="photo"><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1784347909_f5td.jpg" alt=".223 / 5.56 bullet slices" /></div>
+        <div>
+          <h3 class="display">.223 / 5.56</h3>
+          <div class="pricing">FROM $0.48 / SLICE</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="num">04 · Rifle</div>
+        <div class="photo"><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1736887702_ap80.jpg" alt=".308 / 7.62 bullet slices" /></div>
+        <div>
+          <h3 class="display">.308 / 7.62</h3>
+          <div class="pricing">FROM $0.72 / SLICE</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+      <a href="#" class="cat-tile">
+        <div class="num">05 · Shotgun</div>
+        <div class="photo"><img src="https://cartridgecommander.com/cdn/shop/products/12-Gauge-empty-shotgun-shells-mixed-1_B.jpg" alt="12 / 20 gauge shotgun shells" /></div>
+        <div>
+          <h3 class="display">12 / 20 Gauge</h3>
+          <div class="pricing">FROM $1.28 / SLICE</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+      <a href="#" class="cat-tile" style="background: var(--brass); color: var(--black); border-color: var(--brass);">
+        <div class="num" style="color: var(--rust);">06 · Custom</div>
+        <div class="photo" style="border-color: var(--black);"><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1736888952_no5y.jpg" alt="Custom bullet slices" /></div>
+        <div>
+          <h3 class="display" style="color: var(--black);">Custom Cuts</h3>
+          <div class="pricing" style="color: var(--ink-2);">QUOTE WITHIN 24 HRS</div>
+        </div>
+        <div class="arrow" style="border-color: var(--black); color: var(--black);">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process" data-shopify="multicolumn">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow-mono">→ The Proprietary Cut</div>
+        <h2 class="display">Same Method.<br/><em>Same Shop.</em></h2>
+      </div>
+      <div class="sub">The original founder spent 11 years perfecting this cut. We bought the company — and we kept every step exactly the way he set it up.</div>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-card">
+        <div class="step">01</div>
+        <h3>Source &amp; Sort</h3>
+        <p>Verified-spent brass arrives by the barrel. Every casing is sorted by caliber and headstamp before it ever touches the saw.</p>
+      </div>
+      <div class="proc-card">
+        <div class="step">02</div>
+        <h3>Precision Cut</h3>
+        <p>Our proprietary jig — built in-shop and never shared — holds every slice to ±0.005" tolerance. Flat. Burr-free. Set-ready.</p>
+      </div>
+      <div class="proc-card">
+        <div class="step">03</div>
+        <h3>Hand-Finished</h3>
+        <p>Edges deburred, faces inspected, packed by caliber and count. Drop them straight into a setting — no secondary work needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" data-shopify="image-with-text">
+  <div class="feature-grid">
+    <div class="feature-image">
+      <img src="https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/blob-905ca7c.png" alt="In the cutting shop" />
+    </div>
+    <div class="feature-text">
+      <div class="eyebrow-mono">→ Why Wholesale Buyers Choose Us</div>
+      <h2 class="display">Built For The <span class="accent">Trade.</span></h2>
+      <p>We don't sell finished jewelry. We supply the slice — the raw component your operation depends on. That focus is why we've been the wholesale source of choice since 2014.</p>
+      <p>Whether you're a one-person Etsy operation or a multi-state jewelry brand, you get the same direct-from-the-shop pricing. No middleman markup. No order-size penalty.</p>
+      <div class="feature-stats">
+        <div class="fs">
+          <div class="num">11+</div>
+          <div class="lbl">Years Cutting</div>
+        </div>
+        <div class="fs">
+          <div class="num">40+</div>
+          <div class="lbl">Calibers</div>
+        </div>
+        <div class="fs">
+          <div class="num">±.005"</div>
+          <div class="lbl">Tolerance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="wholesale" data-shopify="rich-text">
+  <div class="container">
+    <div class="eyebrow-mono">→ For Manufacturers &amp; Makers</div>
+    <h2 class="display">Wholesale Pricing.<br/><span class="stroke">Zero Minimums.</span></h2>
+    <p>Open a wholesale account to unlock tiered volume discounts up to 25% off, net-30 terms, and a direct line to the shop floor for custom cut requests.</p>
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">Apply for Wholesale</a>
+      <a href="#" class="btn btn-outline-light">Download 2026 Catalog (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" data-shopify="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow-mono">→ The Receipts</div>
+        <h2 class="display">Trusted By <em>Makers.</em></h2>
+      </div>
+      <div class="sub">11 years of repeat orders. From hobbyists to multi-state brands.</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <div class="quote">"Cuts are dead-flat. We set straight from the bag — no rework, no waste."</div>
+        <div class="who"><strong>Mara K.</strong><span>MARA K. DESIGNS · 4.2K SLICES/YR</span></div>
+      </div>
+      <div class="review">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <div class="quote">"Six years of orders. Quality has never slipped. Glad the new owners didn't change a thing."</div>
+        <div class="who"><strong>Jeff T.</strong><span>CALIBER CRAFTS · TX</span></div>
+      </div>
+      <div class="review">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <div class="quote">"Custom .50 BMG run turned around in a week. Try getting that out of any other supplier."</div>
+        <div class="who"><strong>Dana R.</strong><span>BRASS &amp; BONE JEWELRY CO.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news" data-shopify="newsletter">
+  <div class="container news-grid">
+    <div>
+      <div class="eyebrow-mono">→ Subscribe</div>
+      <h2 class="display">Restocks. New Calibers. Behind The Saw.</h2>
+      <p>One email a month. No spam. Be first in line on new SKUs and limited bulk lots.</p>
+    </div>
+    <form class="news-form" onsubmit="event.preventDefault(); alert('Subscribed (demo)');">
+      <input type="email" placeholder="YOUR@EMAIL.COM" required />
+      <button type="submit" class="btn btn-rust">Subscribe →</button>
+    </form>
+  </div>
+</section>
+
+<footer data-shopify="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand-block">
+        <div class="foot-brand-row">
+          <img src="../assets/logo.png" onerror="this.onerror=null;this.src='https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/logo%2072325.PNG'" alt="" />
+          <div class="display">Wholesale Bullet Slice Co.</div>
+        </div>
+        <p>The wholesale source for real bullet slices. Cut, sorted, and shipped from our family machine shop. Carrying on a method built since 2014.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">All Calibers</a></li>
+          <li><a href="#">Pistol</a></li>
+          <li><a href="#">Rifle</a></li>
+          <li><a href="#">Shotgun</a></li>
+          <li><a href="#">Bulk Pallets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Wholesale</h4>
+        <ul>
+          <li><a href="#">Apply</a></li>
+          <li><a href="#">Volume Tiers</a></li>
+          <li><a href="#">Net-30 Terms</a></li>
+          <li><a href="#">Custom Cuts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">The Method</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WHOLESALE BULLET SLICE CO. · ALL RIGHTS RESERVED</span>
+      <span>CUT, SORTED, SHIPPED FROM THE USA</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>.45 ACP Bullet Slices · 100 pack — Wholesale Bullet Slice Co.</title>
+<meta name="description" content=".45 ACP brass bullet slices. 100 pack. Mixed brass / nickel. 0.18&quot; thick. Cut to ±0.005 tolerance from real spent casings." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* Product page specific */
+  .product-section { padding: 56px 0 80px; background: var(--paper); }
+  .pdp-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+  .pdp-gallery { position: sticky; top: 100px; }
+  .pdp-main-img {
+    aspect-ratio: 1; background: var(--concrete); border: 1px solid var(--line-light);
+    overflow: hidden; margin-bottom: 12px; position: relative;
+  }
+  .pdp-main-img img { width: 100%; height: 100%; object-fit: cover; }
+  .pdp-main-img .ribbon {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--rust); color: #fff;
+    padding: 6px 14px; font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .pdp-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .pdp-thumb {
+    aspect-ratio: 1; background: var(--concrete); border: 1px solid var(--line-light);
+    overflow: hidden; cursor: pointer; transition: all .15s ease;
+  }
+  .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .pdp-thumb:hover { border-color: var(--brass); }
+  .pdp-thumb.active { border-color: var(--ink); border-width: 2px; }
+  .pdp-info .vendor {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--brass); letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 12px; font-weight: 600;
+  }
+  .pdp-info h1 {
+    font-family: 'Anton', sans-serif; font-size: clamp(36px, 4vw, 52px);
+    text-transform: uppercase; line-height: 1; letter-spacing: 0.005em;
+    margin-bottom: 14px;
+  }
+  .pdp-info .stars-row {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 22px;
+    font-size: 13px; color: var(--muted);
+  }
+  .pdp-info .stars-row .stars { color: var(--brass); font-size: 16px; letter-spacing: 0.1em; }
+  .pdp-info .stars-row a { color: var(--ink); text-decoration: underline; font-weight: 600; }
+  .pdp-info .sku { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+  .pdp-price-block {
+    background: var(--concrete); border-radius: 4px;
+    padding: 24px; margin-bottom: 24px;
+  }
+  .pdp-price { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  .pdp-price .now { font-family: 'Anton', sans-serif; font-size: 56px; line-height: 1; color: var(--rust); }
+  .pdp-price .was { font-size: 18px; color: var(--muted); text-decoration: line-through; }
+  .pdp-price .save-badge {
+    background: var(--rust); color: #fff; padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .pdp-price-meta {
+    display: flex; gap: 16px; font-size: 13px; color: var(--ink-2);
+    padding-top: 12px; border-top: 1px solid var(--line-light); margin-top: 12px;
+  }
+  .pdp-price-meta strong { color: var(--ink); }
+  .pdp-bulk-hint {
+    background: var(--brass); color: var(--black); padding: 12px 16px;
+    margin-top: 12px; font-size: 13px; font-weight: 600;
+    border-radius: 4px;
+  }
+  .pdp-stock {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 22px; font-size: 14px;
+  }
+  .pdp-stock .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .pdp-stock .stock-bar { flex: 1; height: 6px; background: var(--concrete); border-radius: 4px; overflow: hidden; max-width: 200px; }
+  .pdp-stock .stock-bar-fill { height: 100%; width: 32%; background: var(--orange); }
+  .pdp-stock .stock-text { color: var(--orange); font-weight: 700; font-size: 12px; }
+  .variant-group { margin-bottom: 20px; }
+  .variant-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2);
+    font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between;
+  }
+  .variant-label .selected { color: var(--brass); }
+  .variant-options { display: flex; gap: 8px; flex-wrap: wrap; }
+  .variant-opt {
+    padding: 12px 18px; border: 2px solid var(--line-light);
+    background: #fff; cursor: pointer; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; transition: all .15s ease;
+    text-decoration: none; color: var(--ink);
+  }
+  .variant-opt:hover { border-color: var(--ink); }
+  .variant-opt.selected { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .qty-row { display: flex; gap: 14px; align-items: end; margin-bottom: 18px; }
+  .qty-control {
+    display: inline-flex; border: 2px solid var(--ink); align-items: stretch;
+  }
+  .qty-control button {
+    width: 48px; height: 48px; background: var(--ink); color: var(--paper);
+    border: none; font-size: 20px; font-weight: 700; cursor: pointer;
+  }
+  .qty-control input {
+    width: 70px; text-align: center; border: none; font-family: 'Anton', sans-serif;
+    font-size: 22px; background: #fff; color: var(--ink);
+  }
+  .qty-control input:focus { outline: none; }
+  .pdp-cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .pdp-trust {
+    display: flex; flex-direction: column; gap: 8px;
+    background: var(--concrete); padding: 18px 22px; border-radius: 4px; margin-bottom: 24px;
+  }
+  .pdp-trust .row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .pdp-trust .row .ic {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--brass);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+  }
+
+  /* Tabs */
+  .tabs { margin-top: 40px; border-top: 1px solid var(--line-light); padding-top: 0; }
+  .tab-bar { display: flex; gap: 0; border-bottom: 2px solid var(--line-light); }
+  .tab-btn {
+    padding: 18px 24px; background: transparent; border: none; cursor: pointer;
+    font-family: 'Anton', sans-serif; font-size: 16px; text-transform: uppercase;
+    letter-spacing: 0.02em; color: var(--muted); border-bottom: 3px solid transparent;
+    margin-bottom: -2px; transition: all .15s ease;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--brass); }
+  .tab-content { display: none; padding: 32px 0; }
+  .tab-content.active { display: block; }
+  .tab-content p { font-size: 15px; line-height: 1.7; color: var(--ink-2); margin-bottom: 16px; max-width: 720px; }
+  .tab-content h3 { font-family: 'Anton', sans-serif; font-size: 22px; text-transform: uppercase; margin: 24px 0 12px; }
+  .tab-content ul { padding-left: 20px; }
+  .tab-content ul li { margin-bottom: 8px; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 720px; }
+
+  @media (max-width: 1024px) {
+    .pdp-grid { grid-template-columns: 1fr; }
+    .pdp-gallery { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<div class="urgency">★ FREE SHIPPING ON ALL ORDERS ENDS IN <span class="timer">04 : 23 : 12</span> ★ SAVE 15% ON YOUR FIRST ORDER WITH CODE <strong>FIRST15</strong></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><img src="assets/logo.png" onerror="this.onerror=null;this.src='https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/logo%2072325.PNG'" alt="" /><div class="brand-text"><div class="n1">Wholesale Bullet Slice Co.</div><div class="n2">EST. 2014 / MADE IN USA</div></div></a>
+    <nav class="main-nav"><a href="index.html">Home</a><a href="shop.html" class="active">Shop</a><a href="method.html">Method</a><a href="wholesale.html">Wholesale</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+    <div class="header-trust"><span><span class="stars">★★★★★</span> <strong>4.96</strong> (72)</span></div>
+    <div class="header-cta"><a class="btn btn-outline-light btn-sm" href="account.html">Sign In</a><a class="btn btn-primary btn-sm" href="cart.html">Cart · 0</a></div>
+  </div>
+</header>
+
+<div class="crumbs"><div class="container"><a href="index.html">Home</a><span class="sep">/</span><a href="shop.html">Shop</a><span class="sep">/</span><a href="collection-pistol.html">Pistol</a><span class="sep">/</span>.45 ACP · 100 Pack</div></div>
+
+<section class="product-section">
+  <div class="container pdp-grid">
+
+    <div class="pdp-gallery">
+      <div class="pdp-main-img">
+        <span class="ribbon">★ Best Seller · Save 29%</span>
+        <img id="mainImg" src="https://cartridgecommander.com/cdn/shop/products/45ACPAUTObulletslicesbundle10pka.jpg" alt=".45 ACP slices" />
+      </div>
+      <div class="pdp-thumbs">
+        <div class="pdp-thumb active" onclick="document.getElementById('mainImg').src=this.querySelector('img').src; document.querySelectorAll('.pdp-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active')"><img src="https://cartridgecommander.com/cdn/shop/products/45ACPAUTObulletslicesbundle10pka.jpg" alt="" /></div>
+        <div class="pdp-thumb" onclick="document.getElementById('mainImg').src=this.querySelector('img').src; document.querySelectorAll('.pdp-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active')"><img src="https://cartridgecommander.com/cdn/shop/products/45ACPheadstampsize-01.jpg" alt="" /></div>
+        <div class="pdp-thumb" onclick="document.getElementById('mainImg').src=this.querySelector('img').src; document.querySelectorAll('.pdp-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active')"><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1684017416_i807.jpg" alt="" /></div>
+        <div class="pdp-thumb" onclick="document.getElementById('mainImg').src=this.querySelector('img').src; document.querySelectorAll('.pdp-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active')"><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1889165895_k0zr.jpg" alt="" /></div>
+      </div>
+    </div>
+
+    <div class="pdp-info">
+      <div class="vendor">→ Pistol · .45 ACP / Auto</div>
+      <h1>.45 ACP Bullet Slices · 100 Pack</h1>
+      <div class="stars-row">
+        <span class="stars">★★★★★</span>
+        <span><strong style="color: var(--ink);">4.96</strong> · <a href="#tab-reviews">54 verified reviews</a></span>
+        <span class="sku">SKU 45ACP-100</span>
+      </div>
+
+      <div class="pdp-price-block">
+        <div class="pdp-price">
+          <span class="now">$54.99</span>
+          <span class="was">$77.90</span>
+          <span class="save-badge">Save 29%</span>
+        </div>
+        <div class="pdp-price-meta">
+          <span>Per slice: <strong>$0.55</strong></span>
+          <span>Bulk: <strong>−10% at 100 ct</strong></span>
+        </div>
+        <div class="pdp-bulk-hint">
+          ⚡ Add 100+ slices to your cart and the 10% bulk tier kicks in automatically.
+        </div>
+      </div>
+
+      <div class="pdp-stock">
+        <span class="dot"></span>
+        <span><strong>In stock</strong> · ships in 3-4 business days</span>
+        <span class="stock-bar"><span class="stock-bar-fill"></span></span>
+        <span class="stock-text">Only 32 left</span>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-label"><span>PACK SIZE</span><span class="selected" id="sel-size">100 PACK</span></div>
+        <div class="variant-options">
+          <a href="product.html?sku=45ACP-10" class="variant-opt">10 pk · $7.79</a>
+          <a href="product.html?sku=45ACP-25" class="variant-opt">25 pk · $18.99</a>
+          <a href="product.html?sku=45ACP-40" class="variant-opt">40 pk · $29.99</a>
+          <a href="#" class="variant-opt selected">100 pk · $54.99</a>
+        </div>
+      </div>
+
+      <div class="variant-group">
+        <div class="variant-label"><span>FINISH</span><span class="selected" id="sel-finish">MIXED BRASS</span></div>
+        <div class="variant-options">
+          <a href="#" class="variant-opt selected">Mixed Brass</a>
+          <a href="#" class="variant-opt">Polished Brass <small style="font-weight:500;">+$4</small></a>
+          <a href="#" class="variant-opt">Nickel Mix <small style="font-weight:500;">+$6</small></a>
+        </div>
+      </div>
+
+      <div class="qty-row">
+        <div>
+          <div class="variant-label" style="margin-bottom: 10px;"><span>QUANTITY</span></div>
+          <div class="qty-control">
+            <button onclick="changeQty(-1)" type="button">−</button>
+            <input type="number" id="qty" value="1" min="1" />
+            <button onclick="changeQty(1)" type="button">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-cta-row">
+        <button class="btn btn-rust btn-lg" style="flex:1;" onclick="addToCart()">Add to Cart →</button>
+        <a href="cart.html" class="btn btn-outline-dark btn-lg">Buy Now</a>
+      </div>
+
+      <div class="pdp-trust">
+        <div class="row"><span class="ic">✓</span> <span><strong>Free shipping</strong> on US orders over $40</span></div>
+        <div class="row"><span class="ic">⚒</span> <span><strong>Cut by hand</strong> · ±0.005" tolerance · burr-free</span></div>
+        <div class="row"><span class="ic">$</span> <span><strong>Bulk pricing auto-applied</strong> · save up to 25% on 2,000+ slices</span></div>
+        <div class="row"><span class="ic">★</span> <span><strong>72 verified reviews</strong> · 4.96/5 average</span></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="showTab('desc')">Description</button>
+        <button class="tab-btn" onclick="showTab('specs')">Specs</button>
+        <button class="tab-btn" onclick="showTab('reviews')" id="tab-reviews">Reviews (54)</button>
+        <button class="tab-btn" onclick="showTab('shipping')">Shipping</button>
+      </div>
+
+      <div class="tab-content active" id="content-desc">
+        <h3>About These Slices</h3>
+        <p>Cut from real, fired .45 ACP brass casings — the workhorse caliber that built the bullet jewelry category. Each slice in this 100-pack measures approximately 0.18 inches thick, sliced from the mid-section of the casing where the wall thickness is most consistent.</p>
+        <p>Sourced from American ranges, sorted by headstamp before cutting, and finished by hand on the same proprietary jig the original founder built in 2014. Every slice is deburred, faces inspected for flash, and packed by count — ready to set, solder, or epoxy with no secondary work required.</p>
+        <h3>What You'll Get</h3>
+        <ul>
+          <li><strong>100 slices</strong>, mixed-brand brass (Federal, Winchester, Remington, CCI, others)</li>
+          <li><strong>0.18" ± 0.005" thickness</strong> — flat, parallel faces</li>
+          <li><strong>Hand-deburred edges</strong> — drop straight into a setting</li>
+          <li><strong>Sorted bag</strong> — slices grouped by brand for visual consistency</li>
+          <li>Packed in a kraft-paper envelope with desiccant</li>
+        </ul>
+        <h3>What This Pack Is Best For</h3>
+        <p>The 100-pack is the most popular size for working jewelry makers — enough volume to fulfill 30-50 small-batch orders, with the 10% bulk discount kicking in automatically. If you're making prototypes, start with the 25-pack. If you're scaling, see the bulk pallet (1,000ct).</p>
+      </div>
+
+      <div class="tab-content" id="content-specs">
+        <h3>Technical Specs</h3>
+        <table class="spec-table">
+          <tr><th>Caliber</th><td>.45 ACP / .45 Auto</td></tr>
+          <tr><th>Pack Count</th><td>100 slices</td></tr>
+          <tr><th>Outside Diameter</th><td>0.477" (12.1mm)</td></tr>
+          <tr><th>Inside Diameter</th><td>0.45" (11.4mm)</td></tr>
+          <tr><th>Slice Thickness</th><td>0.18" ± 0.005" (4.6mm ± 0.13mm)</td></tr>
+          <tr><th>Material</th><td>Brass (mixed mfg) — 70% Cu / 30% Zn typical</td></tr>
+          <tr><th>Surface Finish</th><td>Hand-deburred, polished native brass tone</td></tr>
+          <tr><th>Cut Method</th><td>Proprietary jig, precision saw</td></tr>
+          <tr><th>Origin</th><td>USA — verified spent casings, range-sourced</td></tr>
+          <tr><th>Pack Weight</th><td>~14 oz (400g)</td></tr>
+          <tr><th>SKU</th><td>45ACP-100</td></tr>
+        </table>
+      </div>
+
+      <div class="tab-content" id="content-reviews">
+        <div class="reviews-summary" style="margin: 0 0 28px;">
+          <span class="big-num">4.96</span>
+          <div>
+            <div class="stars-big">★★★★★</div>
+            <div class="meta"><strong>54 verified reviews</strong>From real wholesale buyers</div>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <div class="title">Best .45 slices on the market</div>
+            <p class="body">I've ordered from three different suppliers. These are flat, consistent, and the hand-finishing actually shows. Worth every dollar over the cheap import alternatives.</p>
+            <div class="who"><strong>Jeff T.</strong> · Caliber Crafts <span class="verified">Verified</span></div>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <div class="title">Exactly what my customers want</div>
+            <p class="body">Mixed brass means each piece in my finished jewelry has its own character. My customers love the variation. Reordering monthly now.</p>
+            <div class="who"><strong>Mara K.</strong> · Mara K. Designs <span class="verified">Verified</span></div>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <div class="title">Same quality after the ownership change</div>
+            <p class="body">Was worried when the original owner retired. New family kept the standard. Same flat cut, same finishing, same packaging. Solid.</p>
+            <div class="who"><strong>Dana R.</strong> · Brass &amp; Bone <span class="verified">Verified</span></div>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 32px;">
+          <a href="#" class="btn btn-outline-dark">Read All 54 Reviews →</a>
+        </div>
+      </div>
+
+      <div class="tab-content" id="content-shipping">
+        <h3>Shipping &amp; Turnaround</h3>
+        <p><strong>Most orders ship in 3-4 business days</strong> from our Michigan shop. Larger orders (1,000+ slices) may take an extra 2-3 business days — we'll email if there's any delay.</p>
+        <h3>Shipping Rates</h3>
+        <ul>
+          <li><strong>Free US shipping</strong> on orders over $40 (USPS First Class / Priority)</li>
+          <li><strong>$5.95 flat rate</strong> on orders under $40</li>
+          <li><strong>$28-$75 international</strong> (depending on weight) — calculated at checkout</li>
+          <li><strong>Expedited / overnight available</strong> at checkout for an additional charge</li>
+        </ul>
+        <h3>Returns</h3>
+        <p>We do not accept generic returns — we're a small family shop, not Amazon. But we'll <strong>replace anything that doesn't meet our ±0.005" tolerance</strong>, no questions. Email a photo within 14 days and we'll handle it.</p>
+        <p>Read our <a href="shipping.html" style="color: var(--brass); font-weight: 600;">full shipping &amp; returns policy</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="block" style="border-top: 1px solid var(--line-light);">
+  <div class="container">
+    <div class="section-head" style="text-align: left; margin-bottom: 28px;">
+      <h2 style="font-size: 32px;">You May Also <em>Like</em></h2>
+    </div>
+    <div class="feat-grid cols-4 compact">
+      <a href="product.html?sku=9MM-100" class="feat-card">
+        <div class="photo"><div class="ribbon-stack"><span class="ribbon brass">★ Best Seller</span></div><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1889165895_k0zr.jpg" alt="" /></div>
+        <div class="meta"><div class="ratings"><span class="stars">★★★★★</span> 4.96 (89)</div><h3>9mm · 100pk</h3><div class="price-row"><span class="price">$35.70</span></div></div>
+      </a>
+      <a href="product.html?sku=223-100" class="feat-card">
+        <div class="photo"><div class="ribbon-stack"><span class="ribbon orange">12 Left</span></div><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1784347909_f5td.jpg" alt="" /></div>
+        <div class="meta"><div class="ratings"><span class="stars">★★★★★</span> 5.0 (17)</div><h3>.223 / 5.56 · 100pk</h3><div class="price-row"><span class="price">$48.00</span></div></div>
+      </a>
+      <a href="product.html?sku=12GA-25" class="feat-card">
+        <div class="photo"><div class="ribbon-stack"><span class="ribbon green">In Stock</span></div><img src="https://cartridgecommander.com/cdn/shop/products/12-Gauge-empty-shotgun-shells-mixed-1_B.jpg" alt="" /></div>
+        <div class="meta"><div class="ratings"><span class="stars">★★★★★</span> 5.0 (12)</div><h3>12 Gauge · 25pk</h3><div class="price-row"><span class="price">$32.00</span></div></div>
+      </a>
+      <a href="product.html?sku=SAMPLER" class="feat-card">
+        <div class="photo"><div class="ribbon-stack"><span class="ribbon brass">★ Try It</span></div><img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1736888952_no5y.jpg" alt="" /></div>
+        <div class="meta"><div class="ratings"><span class="stars">★★★★★</span> 4.92 (28)</div><h3>Mixed Sampler · 12pc</h3><div class="price-row"><span class="price">$18.00</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand-row"><img src="assets/logo.png" onerror="this.onerror=null;this.src='https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/logo%2072325.PNG'" alt="" /><span>Wholesale Bullet Slice Co.</span></div>
+        <p style="font-size: 13.5px; max-width: 320px;">Real bullet slices, cut to spec. Family-owned, USA-cut, since 2014.</p>
+        <div class="foot-pay"><span class="pay">VISA</span><span class="pay">MASTERCARD</span><span class="pay">AMEX</span><span class="pay">PAYPAL</span><span class="pay">APPLE PAY</span></div>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="shop.html">All Calibers</a></li><li><a href="collection-pistol.html">Pistol</a></li><li><a href="collection-rifle.html">Rifle</a></li><li><a href="collection-shotgun.html">Shotgun</a></li><li><a href="collection-sampler.html">Sampler Packs</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="shipping.html">Shipping &amp; Returns</a></li><li><a href="contact.html">Contact</a></li><li><a href="account.html">My Account</a></li></ul></div>
+      <div><h4>Wholesale</h4><ul><li><a href="wholesale.html">Apply</a></li><li><a href="wholesale.html#tiers">Volume Tiers</a></li><li><a href="wholesale.html#terms">Net-30 Terms</a></li><li><a href="contact.html">Custom Cuts</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 WHOLESALE BULLET SLICE CO. · ALL RIGHTS RESERVED</span><span>SECURE CHECKOUT · 11+ YEARS · MADE IN USA</span></div>
+  </div>
+</footer>
+
+<div class="sticky-cta"><div class="sticky-row"><div class="sticky-left"><div class="icon">★</div><div class="text"><strong>Bulk discount: −10% at 100 slices</strong><span>This product qualifies · Auto-applied at checkout</span></div></div><a href="cart.html" class="btn btn-rust">Add to Cart →</a></div></div>
+<a href="contact.html" class="chat-bubble" aria-label="Live chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+
+<script>
+  function changeQty(d) {
+    var input = document.getElementById('qty');
+    var val = parseInt(input.value) || 1;
+    val = Math.max(1, val + d);
+    input.value = val;
+  }
+  function showTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('content-' + name).classList.add('active');
+  }
+  function addToCart() {
+    var btn = document.querySelector('.pdp-cta-row .btn-rust');
+    btn.textContent = '✓ Added to cart';
+    setTimeout(() => { window.location.href = 'cart.html'; }, 600);
+  }
+</script>
+
+</body>
+</html>

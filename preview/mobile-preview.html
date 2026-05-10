@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mobile Preview — Wholesale Bullet Slice Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d0e0f;
+    --panel: #1a1b1d;
+    --line: #2c2e31;
+    --ink: #faf7ef;
+    --muted: #888;
+    --brass: #c69947;
+    --brass-bright: #e9b964;
+    --olive: #4a5c2c;
+    --rust: #a83a1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5;
+    min-height: 100vh; padding: 32px 24px 64px;
+  }
+  .head { text-align: center; margin-bottom: 36px; }
+  .head h1 {
+    font-family: 'Anton', sans-serif; font-size: 44px;
+    text-transform: uppercase; letter-spacing: 0.005em; line-height: 1; margin-bottom: 12px;
+  }
+  .head h1 span { color: var(--brass); }
+  .head .sub { color: var(--muted); font-size: 15px; max-width: 680px; margin: 0 auto; }
+  .help-row {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 22px; max-width: 720px; margin: 0 auto 36px;
+    font-size: 13.5px; color: var(--muted);
+  }
+  .help-row strong { color: var(--brass-bright); }
+  .help-row .kbd {
+    display: inline-block; background: var(--bg); border: 1px solid var(--line);
+    padding: 2px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px; color: var(--ink); margin: 0 2px;
+  }
+
+  .row {
+    display: flex; gap: 28px; justify-content: center;
+    flex-wrap: wrap; margin: 0 auto; max-width: 1500px;
+  }
+  .device {
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .device-label {
+    margin-bottom: 14px; text-align: center; max-width: 380px;
+  }
+  .device-label .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--brass); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .device-label .name {
+    font-family: 'Anton', sans-serif; font-size: 24px;
+    text-transform: uppercase; letter-spacing: 0.005em; line-height: 1; margin-bottom: 6px;
+  }
+  .device-label .desc {
+    font-size: 13px; color: var(--muted); line-height: 1.45;
+  }
+  .device-label .open-link {
+    display: inline-block; margin-top: 12px;
+    font-size: 12px; color: var(--brass); text-decoration: none;
+    text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700;
+    padding: 6px 12px; border: 1px solid var(--brass); border-radius: 4px;
+  }
+  .device-label .open-link:hover { background: var(--brass); color: var(--bg); }
+
+  /* iPhone-style frame */
+  .phone {
+    width: 392px; height: 800px;
+    border-radius: 44px; padding: 12px;
+    background: #1a1b1d; border: 1px solid var(--line);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 0 0 2px #2a2c2f;
+    position: relative;
+  }
+  .phone::before {
+    content: ""; position: absolute; top: 16px; left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 28px; background: #0d0e0f;
+    border-radius: 16px; z-index: 2;
+  }
+  .phone iframe {
+    width: 100%; height: 100%; border: none;
+    border-radius: 32px; background: #fff;
+  }
+  .phone-info {
+    margin-top: 14px; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--muted); letter-spacing: 0.06em;
+  }
+
+  .footer-tip {
+    text-align: center; margin-top: 56px;
+    color: var(--muted); font-size: 13px;
+  }
+  .footer-tip a { color: var(--brass); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 1280px) {
+    .row { flex-direction: column; align-items: center; }
+  }
+  @media (max-width: 480px) {
+    .phone { width: 100%; max-width: 392px; height: 700px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Bold Industrial — <span>Mobile Preview</span></h1>
+  <div class="sub">Three variations side-by-side at iPhone width (392px). All three use the same Bold Industrial DNA — the differences are in priority and pacing.</div>
+</div>
+
+<div class="help-row">
+  <strong>Want to see one full-screen on your phone?</strong> Open the workspace folder on your phone (iCloud Drive / Dropbox / AirDrop the file) and tap the HTML to open in Safari. Or on desktop: open any mockup, hit <span class="kbd">F12</span> (Chrome/Edge) or <span class="kbd">⌥⌘I</span> (Safari), click the device icon (top-left of the dev tools), and pick iPhone from the dropdown. That's how designers actually preview mobile.
+</div>
+
+<div class="row">
+
+  <div class="device">
+    <div class="device-label">
+      <div class="num">Variation A · Original</div>
+      <div class="name">Bold Industrial</div>
+      <div class="desc">The winner as-is. Statement hero, dark palette, brass + rust accents, Anton display type.</div>
+      <a class="open-link" href="mockup-3-bold.html" target="_blank">Open Full ↗</a>
+    </div>
+    <div class="phone">
+      <iframe src="mockup-3-bold.html" loading="lazy" title="Bold Industrial Original"></iframe>
+    </div>
+    <div class="phone-info">392 × 800 · iPhone 14 Pro</div>
+  </div>
+
+  <div class="device">
+    <div class="device-label">
+      <div class="num">Variation B · CRO Focused</div>
+      <div class="name">Conversion Built</div>
+      <div class="desc">Same look, tuned for buying. One dominant CTA above fold, trust badges high, sticky cart bar, scarcity cues, FAQ for objections.</div>
+      <a class="open-link" href="mockup-3a-cro.html" target="_blank">Open Full ↗</a>
+    </div>
+    <div class="phone">
+      <iframe src="mockup-3a-cro.html" loading="lazy" title="CRO Variation"></iframe>
+    </div>
+    <div class="phone-info">392 × 800 · iPhone 14 Pro</div>
+  </div>
+
+  <div class="device">
+    <div class="device-label">
+      <div class="num">Variation C · Design Focused</div>
+      <div class="name">Editorial Premium</div>
+      <div class="desc">Same look, pushed to magazine territory. More white space, asymmetric grids, serif accents, cinematic hero, refined typography.</div>
+      <a class="open-link" href="mockup-3b-premium.html" target="_blank">Open Full ↗</a>
+    </div>
+    <div class="phone">
+      <iframe src="mockup-3b-premium.html" loading="lazy" title="Premium Variation"></iframe>
+    </div>
+    <div class="phone-info">392 × 800 · iPhone 14 Pro</div>
+  </div>
+
+</div>
+
+<div class="footer-tip">
+  ← <a href="index.html">Back to design directions gallery</a>
+</div>
+
+</body>
+</html>

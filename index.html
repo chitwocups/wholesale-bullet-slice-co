@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wholesale Bullet Slice Co. — Real bullet slices, cut to spec, since 2014</title>
+<meta name="description" content="The wholesale source for real bullet slices. Cut by hand from real spent brass with our proprietary method. 40+ calibers in stock. Family-owned, USA-made since 2014." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* Page-specific: home hero */
+  .hero {
+    background: var(--black); color: var(--paper);
+    padding: 72px 0 56px; position: relative; overflow: hidden;
+    background-image:
+      radial-gradient(circle at 80% 30%, rgba(198,153,71,0.12), transparent 50%),
+      radial-gradient(circle at 20% 70%, rgba(183,93,46,0.08), transparent 45%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(198,153,71,0.12); border: 1px solid rgba(198,153,71,0.4);
+    color: var(--brass); padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+    letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;
+    margin-bottom: 22px; border-radius: 30px;
+  }
+  .hero-tag .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--brass); animation: pulse 2s infinite; display: inline-block; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1.display { font-size: clamp(44px, 7vw, 88px); color: var(--paper); margin-bottom: 20px; }
+  .hero h1.display .accent { color: var(--brass); }
+  .hero p.lede { font-size: 18px; color: rgba(250,247,239,0.8); max-width: 540px; margin-bottom: 28px; line-height: 1.55; }
+  .offer-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(198,153,71,0.3);
+    padding: 22px 26px; margin-bottom: 24px; border-radius: 4px;
+    display: flex; align-items: center; gap: 22px;
+  }
+  .offer-card .save-badge {
+    background: var(--rust); color: #fff; width: 84px; height: 84px;
+    border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Anton', sans-serif; flex-shrink: 0; transform: rotate(-6deg);
+  }
+  .offer-card .save-badge .pct { font-size: 28px; line-height: 1; }
+  .offer-card .save-badge .lbl { font-size: 9px; letter-spacing: 0.14em; margin-top: 2px; }
+  .offer-card .text h3 { font-family: 'Anton', sans-serif; font-size: 22px; text-transform: uppercase; color: var(--paper); margin-bottom: 4px; }
+  .offer-card .text p { font-size: 13.5px; color: rgba(250,247,239,0.65); }
+  .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .hero-trust-row {
+    display: flex; gap: 22px; flex-wrap: wrap;
+    padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12.5px; color: rgba(250,247,239,0.7);
+  }
+  .hero-trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+  .hero-trust-row .stars { color: var(--brass); }
+  .hero-feature {
+    background: var(--paper); color: var(--ink);
+    padding: 22px; border-radius: 4px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5); position: relative;
+  }
+  .hero-feature .ribbon {
+    position: absolute; top: -10px; left: -10px;
+    background: var(--rust); color: #fff;
+    padding: 6px 14px; font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .hero-feature .photo { aspect-ratio: 1; background: var(--concrete); border-radius: 4px; overflow: hidden; margin-bottom: 18px; }
+  .hero-feature .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-feature .meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .hero-feature .meta-row .stars { color: var(--brass); }
+  .hero-feature h3 { font-family: 'Anton', sans-serif; font-size: 26px; text-transform: uppercase; line-height: 1; margin-bottom: 10px; }
+  .hero-feature .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .hero-feature .price { font-family: 'Anton', sans-serif; font-size: 36px; line-height: 1; color: var(--rust); }
+  .hero-feature .price-old { font-size: 16px; color: var(--muted); text-decoration: line-through; }
+  .hero-feature .stock-bar { height: 6px; background: var(--concrete); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+  .hero-feature .stock-bar-fill { height: 100%; width: 32%; background: var(--orange); }
+  .hero-feature .stock-text { font-size: 12px; color: var(--orange); font-weight: 700; margin-bottom: 14px; }
+
+  /* Email capture */
+  .email-cap {
+    background: var(--ink); color: var(--paper); padding: 56px 0;
+    background-image: linear-gradient(rgba(26,27,29,0.92), rgba(26,27,29,0.96)),
+      repeating-linear-gradient(45deg, transparent 0 18px, rgba(198,153,71,0.05) 18px 19px);
+  }
+  .email-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
+  .email-grid .num { font-family: 'Anton', sans-serif; font-size: 96px; color: var(--brass); line-height: 0.85; margin-bottom: 8px; }
+  .email-grid .num small { font-size: 28px; color: var(--paper); display: block; line-height: 1; margin-top: 6px; letter-spacing: 0.05em; }
+  .email-grid h2 { font-family: 'Anton', sans-serif; font-size: 38px; text-transform: uppercase; letter-spacing: 0.005em; margin-bottom: 12px; color: var(--paper); }
+  .email-grid p { color: rgba(250,247,239,0.75); font-size: 15px; margin-bottom: 22px; }
+  .email-form { display: flex; gap: 8px; max-width: 480px; }
+  .email-form input { flex: 1; padding: 16px 18px; border: 2px solid var(--paper); background: transparent; color: var(--paper); font-family: inherit; font-size: 14.5px; }
+  .email-form input::placeholder { color: rgba(250,247,239,0.5); }
+  .small-print { font-size: 11px; color: rgba(250,247,239,0.5); margin-top: 12px; }
+
+  /* Wholesale CTA */
+  .ws-cta {
+    background: var(--rust); color: var(--paper); padding: 80px 0; text-align: center;
+    background-image: linear-gradient(rgba(168,58,26,0.96), rgba(168,58,26,0.96)),
+      repeating-linear-gradient(45deg, transparent 0 22px, rgba(0,0,0,0.06) 22px 23px);
+    border-top: 4px solid var(--copper);
+  }
+  .ws-cta h2 { font-family: 'Anton', sans-serif; font-size: clamp(38px, 6vw, 72px); text-transform: uppercase; margin-bottom: 18px; }
+  .ws-cta p { font-size: 18px; color: rgba(250,247,239,0.85); max-width: 580px; margin: 0 auto 28px; }
+
+  @media (max-width: 1024px) {
+    .hero-grid, .email-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="urgency" data-shopify="announcement-bar">
+  ★ FREE SHIPPING ON ALL ORDERS ENDS IN <span class="timer">04 : 23 : 12</span> ★ SAVE 15% ON YOUR FIRST ORDER WITH CODE <strong>FIRST15</strong>
+</div>
+
+<header class="site-header" data-shopify="header">
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.png" onerror="this.onerror=null;this.src='https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/logo%2072325.PNG'" alt="Wholesale Bullet Slice Co. logo" />
+      <div class="brand-text">
+        <div class="n1">Wholesale Bullet Slice Co.</div>
+        <div class="n2">EST. 2014 / MADE IN USA</div>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="method.html">Method</a>
+      <a href="wholesale.html">Wholesale</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-trust">
+      <span><span class="stars">★★★★★</span> <strong>4.96</strong> (72)</span>
+    </div>
+    <div class="header-cta">
+      <a class="btn btn-outline-light btn-sm" href="account.html">Sign In</a>
+      <a class="btn btn-primary btn-sm" href="cart.html">Cart · 0</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" data-shopify="image-banner">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-tag"><span class="pulse"></span> 47 ORDERS THIS WEEK · LIVE</div>
+      <h1 class="display">Real Bullet Slices,<br/><span class="accent">Cut To Spec.</span><br/>Shipped In 3 Days.</h1>
+      <p class="lede">The wholesale source for jewelry makers and manufacturers since 2014. Real spent brass, proprietary cut, no minimum order.</p>
+      <div class="offer-card">
+        <div class="save-badge">
+          <div class="pct">25%</div>
+          <div class="lbl">OFF BULK</div>
+        </div>
+        <div class="text">
+          <h3>Bulk Tier Discounts Auto-Apply</h3>
+          <p>Order 100+ slices and save 10%. 500+ saves 18%. 2,000+ saves 25% — same SKU or mixed.</p>
+        </div>
+      </div>
+      <div class="hero-cta-row">
+        <a href="shop.html" class="btn btn-primary btn-lg">Shop Best Sellers →</a>
+        <a href="product.html?sample" class="btn btn-outline-light btn-lg">Get Sample Pack — $8</a>
+      </div>
+      <div class="hero-trust-row">
+        <span><span class="stars">★★★★★</span> <strong>4.96 / 5</strong> · 72 reviews</span>
+        <span>✓ Free shipping $40+</span>
+        <span>✓ Ships in 3-4 days</span>
+        <span>✓ 11+ years in business</span>
+      </div>
+    </div>
+    <a href="product.html?sku=45ACP-100" class="hero-feature" style="text-decoration:none; color:var(--ink);">
+      <span class="ribbon">★ Best Seller</span>
+      <div class="photo">
+        <img src="https://cartridgecommander.com/cdn/shop/products/45ACPAUTObulletslicesbundle10pka.jpg" alt=".45 ACP bullet slices" />
+      </div>
+      <div class="meta-row">
+        <span><span class="stars">★★★★★</span> 4.96 (54)</span>
+        <span class="mono" style="font-size:11px;">SKU 45ACP-100</span>
+      </div>
+      <h3>.45 ACP Bullet Slices · 100 pack</h3>
+      <div class="price-row">
+        <span class="price">$54.99</span>
+        <span class="price-old">$77.90</span>
+      </div>
+      <div class="stock-bar"><div class="stock-bar-fill"></div></div>
+      <div class="stock-text">⚡ Only 32 left at this price</div>
+      <span class="btn btn-rust btn-block">Add to Cart →</span>
+    </a>
+  </div>
+</section>
+
+<div class="trust-strip" data-shopify="multicolumn">
+  <div class="container trust-row">
+    <div class="item">★ Real Brass</div>
+    <div class="item">★ ±0.005" Tolerance</div>
+    <div class="item">★ Ships 3-4 Days</div>
+    <div class="item">★ Family Owned</div>
+    <div class="item">★ 11+ Yrs · Made USA</div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="container">
+    <div class="ticker-row">
+      <span class="ticker-item"><span class="dot"></span> Just shipped: <span class="who">Mara K. Designs</span> · 200ct 9mm to Phoenix, AZ</span>
+      <span class="ticker-item"><span class="dot"></span> Just ordered: <span class="who">Caliber Crafts</span> · 50ct .45 ACP to Austin, TX</span>
+      <span class="ticker-item"><span class="dot"></span> Just shipped: <span class="who">Brass &amp; Bone Jewelry</span> · 100ct .223 to Denver, CO</span>
+      <span class="ticker-item"><span class="dot"></span> Just ordered: <span class="who">Honor Bound Co.</span> · 500ct mixed to Nashville, TN</span>
+      <span class="ticker-item"><span class="dot"></span> Just shipped: <span class="who">Mara K. Designs</span> · 200ct 9mm to Phoenix, AZ</span>
+      <span class="ticker-item"><span class="dot"></span> Just ordered: <span class="who">Caliber Crafts</span> · 50ct .45 ACP to Austin, TX</span>
+      <span class="ticker-item"><span class="dot"></span> Just shipped: <span class="who">Brass &amp; Bone Jewelry</span> · 100ct .223 to Denver, CO</span>
+      <span class="ticker-item"><span class="dot"></span> Just ordered: <span class="who">Honor Bound Co.</span> · 500ct mixed to Nashville, TN</span>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <h2>This Month's <em>Top 3 Sellers</em></h2>
+      <div class="sub">What manufacturers reorder most. Skip the browsing — these are the proven picks.</div>
+    </div>
+    <div class="feat-grid">
+      <a href="product.html?sku=9MM-100" class="feat-card">
+        <div class="photo">
+          <div class="ribbon-stack">
+            <span class="ribbon green">In Stock</span>
+            <span class="ribbon">15% OFF</span>
+          </div>
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1889165895_k0zr.jpg" alt="9mm bullet slices" />
+        </div>
+        <div class="meta">
+          <div class="ratings"><span class="stars">★★★★★</span> 4.98 (124) · 89 sold this month</div>
+          <h3>9mm Slices · 100 pack</h3>
+          <p class="desc">Mixed brass · 0.18" thick · burr-free</p>
+          <div class="price-row">
+            <span class="price">$35.70</span>
+            <span class="price-old">$42.00</span>
+          </div>
+          <span class="btn btn-primary add-btn">Add to Cart →</span>
+        </div>
+      </a>
+      <a href="product.html?sku=45ACP-50" class="feat-card">
+        <div class="photo">
+          <div class="ribbon-stack">
+            <span class="ribbon green">In Stock</span>
+            <span class="ribbon brass">★ Best Seller</span>
+          </div>
+          <img src="https://cartridgecommander.com/cdn/shop/products/45ACPAUTObulletslicesbundle10pka.jpg" alt=".45 ACP slices" />
+        </div>
+        <div class="meta">
+          <div class="ratings"><span class="stars">★★★★★</span> 4.96 (54) · 64 sold this month</div>
+          <h3>.45 ACP · 50 pack</h3>
+          <p class="desc">Brass / nickel mix · 0.18" thick · sorted</p>
+          <div class="price-row">
+            <span class="price">$28.00</span>
+          </div>
+          <span class="btn btn-primary add-btn">Add to Cart →</span>
+        </div>
+      </a>
+      <a href="product.html?sku=223-100" class="feat-card">
+        <div class="photo">
+          <div class="ribbon-stack">
+            <span class="ribbon">12 LEFT</span>
+          </div>
+          <img src="https://cartridgecommander.com/cdn/shop/products/il_fullxfull.1784347909_f5td.jpg" alt=".223 bullet slices" />
+        </div>
+        <div class="meta">
+          <div class="ratings"><span class="stars">★★★★★</span> 5.0 (17) · 38 sold this month</div>
+          <h3>.223 / 5.56 · 100 pack</h3>
+          <p class="desc">Match-grade brass · 0.16" thick</p>
+          <div class="price-row">
+            <span class="price">$48.00</span>
+          </div>
+          <span class="btn btn-primary add-btn">Add to Cart →</span>
+        </div>
+      </a>
+    </div>
+    <div style="text-align: center; margin-top: 32px;">
+      <a href="shop.html" class="btn btn-outline-dark">Browse All 40+ Calibers →</a>
+    </div>
+  </div>
+</section>
+
+<section class="email-cap" data-shopify="newsletter">
+  <div class="container email-grid">
+    <div>
+      <div class="num">15%<small>OFF</small></div>
+    </div>
+    <div>
+      <h2>Save 15% On Your First Order</h2>
+      <p>Drop your email and we'll send a one-time 15% off code, plus restock alerts and the occasional behind-the-saw video. About one email a month.</p>
+      <form class="email-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ Subscribed — check your email'; this.querySelector('input').disabled=true;">
+        <input type="email" placeholder="your@email.com" required />
+        <button type="submit" class="btn btn-primary">Get My 15% Off →</button>
+      </form>
+      <div class="small-print">No spam. Unsubscribe anytime. We hate it too.</div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-block">
+  <div class="container">
+    <div class="section-head" style="margin-bottom: 24px;">
+      <h2>What Buyers <em>Say</em></h2>
+    </div>
+    <div class="reviews-summary">
+      <span class="big-num">4.96</span>
+      <div>
+        <div class="stars-big">★★★★★</div>
+        <div class="meta"><strong>72 verified reviews</strong>From real wholesale buyers</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <div class="title">Cuts are dead-flat. Set straight from the bag.</div>
+        <p class="body">We've reordered every month since 2019. Quality hasn't slipped once. The new owners are keeping the bar where it should be.</p>
+        <div class="who"><strong>Mara K.</strong> · Mara K. Designs <span class="verified">Verified</span></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <div class="title">Best supplier in the category, hands down.</div>
+        <p class="body">Site is the easiest to order from in the industry. I know exactly what I'm getting and the bulk pricing is right on the page.</p>
+        <div class="who"><strong>Jeff T.</strong> · Caliber Crafts, TX <span class="verified">Verified</span></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <div class="title">Custom .50 BMG turned around in a week.</div>
+        <p class="body">Try getting that out of any other supplier. Now my standing order. Worth every dollar over the cheap import alternatives.</p>
+        <div class="who"><strong>Dana R.</strong> · Brass &amp; Bone Jewelry Co. <span class="verified">Verified</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container faq-grid">
+    <div>
+      <h2>Common Questions Before You Buy</h2>
+      <p class="lead">The questions wholesale buyers ask most. Don't see yours? Send us a chat — we usually reply within an hour.</p>
+      <a href="contact.html" class="help-cta">Talk to a human →</a>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="q">Are these real bullet casings?</div>
+        <div class="a">Yes — every slice is cut from real, verified-spent brass. No replicas, no fakes. We sort every casing by caliber and headstamp before it ever hits the saw.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">How fast does my order ship?</div>
+        <div class="a">Most orders ship in 3-4 business days. Larger orders (1,000+ slices) may take an extra 2-3 days — we'll email you if there's any delay.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">Do I need to be a business to order?</div>
+        <div class="a">No. We have no minimum order. Buy 5 slices or 5,000 — same direct-from-shop pricing. Wholesale account just adds tiered discounts and net-30 terms.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">What if a slice doesn't meet spec?</div>
+        <div class="a">Email us a photo within 14 days. We don't accept generic returns (we're a small family shop, not Amazon), but we'll replace anything that doesn't meet our ±0.005" tolerance — no questions.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">Do you offer custom calibers?</div>
+        <div class="a">Yes. If we don't carry it, we can usually source and cut it within 7-10 days. Custom orders start at 50 slices. Email us with your spec and we'll send a quote within 24 hours.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">How does bulk pricing work?</div>
+        <div class="a">Auto-applied at checkout. 100+ slices = 10% off. 500+ = 18% off. 2,000+ = 25% off. Mix calibers freely — discount applies to your full cart.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ws-cta" id="wholesale">
+  <div class="container">
+    <h2>Open A Wholesale Account.<br/>Save Up To 25%.</h2>
+    <p>Tiered volume discounts, net-30 terms, custom-cut access, and a direct line to the shop floor. Approved within 24 hours.</p>
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <a href="wholesale.html" class="btn btn-primary btn-lg">Apply Free in 60 Seconds →</a>
+      <a href="#" class="btn btn-outline-light btn-lg">Download 2026 Catalog</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand-row">
+          <img src="assets/logo.png" onerror="this.onerror=null;this.src='https://img1.wsimg.com/isteam/ip/6682d27f-9b08-4eb1-9f0b-5f071ac636c2/logo%2072325.PNG'" alt="" />
+          <span>Wholesale Bullet Slice Co.</span>
+        </div>
+        <p style="font-size: 13.5px; max-width: 320px;">Real bullet slices, cut to spec, shipped from our family machine shop. Carrying on the trade since 2014.</p>
+        <div class="foot-pay">
+          <span class="pay">VISA</span><span class="pay">MASTERCARD</span><span class="pay">AMEX</span><span class="pay">DISCOVER</span><span class="pay">PAYPAL</span><span class="pay">APPLE PAY</span>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All Calibers</a></li>
+          <li><a href="collection-pistol.html">Pistol</a></li>
+          <li><a href="collection-rifle.html">Rifle</a></li>
+          <li><a href="collection-shotgun.html">Shotgun</a></li>
+          <li><a href="collection-sampler.html">Sampler Packs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="shipping.html">Shipping &amp; Returns</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="account.html">My Account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Wholesale</h4>
+        <ul>
+          <li><a href="wholesale.html">Apply</a></li>
+          <li><a href="wholesale.html#tiers">Volume Tiers</a></li>
+          <li><a href="wholesale.html#terms">Net-30 Terms</a></li>
+          <li><a href="contact.html">Custom Cuts</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WHOLESALE BULLET SLICE CO. · ALL RIGHTS RESERVED</span>
+      <span>SECURE CHECKOUT · 11+ YEARS · MADE IN USA</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <div class="sticky-row">
+    <div class="sticky-left">
+      <div class="icon">★</div>
+      <div class="text">
+        <strong>Save 25% on bulk orders</strong>
+        <span>Tiered discounts apply automatically · No minimum</span>
+      </div>
+    </div>
+    <a href="shop.html" class="btn btn-rust">Shop Now →</a>
+  </div>
+</div>
+
+<a href="contact.html" class="chat-bubble" aria-label="Live chat">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</a>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.q').addEventListener('click', () => item.classList.toggle('open'));
+  });
+</script>
+
+</body>
+</html>
